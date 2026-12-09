@@ -2,6 +2,12 @@
 @section('title', 'Блог')
 @section('content')
     <h1>Блог</h1>
+    <nav class="blog-filters">
+        <a href="{{ route('blog.index') }}">Усі записи</a>
+        @foreach ($filters as $id => $name)
+            <a href="{{ route('blog.index', ['filter' => $id]) }}">{{ $name }}</a>
+        @endforeach
+    </nav>
     <p><a href="{{ route('blog.admin') }}">Адміністрування</a></p>
     <div class="blog-grid">
         @forelse($blogs as $blog)

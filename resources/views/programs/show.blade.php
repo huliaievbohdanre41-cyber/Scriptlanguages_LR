@@ -33,6 +33,23 @@
                 &nbsp;&nbsp;
                 <strong>{{ $locale === 'en' ? 'Credits:' : 'Обсяг:' }}</strong> {{ $program->credits }} ECTS
             </p>
+            <div style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <strong>{{ $locale === 'en' ? 'Courses (' . $program->courses->count() . ')' : 'Навчальні курси (' . $program->courses->count() . ')' }}:</strong>
+                    <a href="{{ route('programs.courses.edit', $program) }}">{{ $locale === 'en' ? 'Manage courses' : 'Керувати курсами' }}</a>
+                </div>
+                @if ($program->courses->isEmpty())
+                    <p style="color: #64748b; margin: 0;">
+                        {{ $locale === 'en' ? 'No courses assigned yet.' : 'Курси ще не призначено.' }}
+                    </p>
+                @else
+                    <ul style="margin: 0; padding-left: 20px;">
+                        @foreach ($program->courses as $course)
+                            <li>{{ $course->code }} — {{ $course->title }} ({{ $course->credits }} ECTS)</li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
             <a href="{{ route('programs.index', ['lang' => $locale]) }}" style="display: inline-block; background: #0b1f3a; color: #ffffff; padding: 9px 16px; border-radius: 5px; text-decoration: none; font-weight: bold;">{{ $locale === 'en' ? 'Back to programs' : 'До переліку програм' }}</a>
         </div>
     </div>
