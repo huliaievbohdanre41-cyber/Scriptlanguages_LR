@@ -13,15 +13,17 @@ use App\Http\Controllers\ProgramController;
 
 use App\Http\Controllers\FilterController;
 
+Route::get('/blog/admin', [BlogController::class, 'admin'])->name('blog.admin');
+
 Route::resource('filters', FilterController::class)->except(['show']);
 Route::get('/blog/{blog}/tags', [BlogController::class, 'tags'])->name('blog.tags');
 Route::post('/blog/{blog}/tags', [BlogController::class, 'tagsStore'])->name('blog.tags.store');
 Route::get('/programs/{program}/courses', [ProgramController::class, 'editCourses'])->name('programs.courses.edit');
 Route::put('/programs/{program}/courses', [ProgramController::class, 'updateCourses'])->name('programs.courses.update');
 
+Route::get('/programs/admin', [ProgramController::class, 'admin'])->name('programs.admin');
 Route::get('/programs', [ProgramController::class, 'index'])->name('programs.index');
 Route::get('/programs/{program}', [ProgramController::class, 'show'])->name('programs.show');
-Route::get('/blog/admin', [BlogController::class, 'admin'])->name('blog.admin');
 Route::resource('blog', BlogController::class);
 
 Route::get('/stats/detail', [StatsController::class, 'detail'])->name('stats.detail');

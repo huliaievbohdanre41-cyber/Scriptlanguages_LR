@@ -3,8 +3,23 @@ namespace App\Http\Controllers;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use App\Models\Course;
+use App\Queries\ProgramAdminFilter;
 class ProgramController extends Controller
 {
+    public function admin(Request $request, ProgramAdminFilter $filter)
+    {
+        $locale = 'uk';
+        $input = $request->validate([
+            'search'    => ['nullable', 'string', 'max:200'],
+            'course_id' => ['nullable', 'integer', 'exists:courses,id'],
+            'sort'      => ['nullable', 'string', 'max:30'],
+        ]);
+        $programs = $filter->apply($input, $locale)
+            ->paginate(10)
+            ->withQueryString();
+        $courses = Course::orderBy('title')->pluck('title', 'id');
+        return view('programs.admin', compact('programs', 'courses', 'locale'));
+    }
     public function index(Request $request)
     {
         $allowedLocales = ['uk', 'en'];
