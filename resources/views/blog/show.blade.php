@@ -12,6 +12,13 @@
             <p><strong>{{ $blog->description }}</strong></p>
         @endif
         <div>{!! nl2br(e($blog->text)) !!}</div>
+        <div class="tags" style="margin-top: 16px;">
+            @forelse ($blog->filters as $filter)
+                <span class="tag">{{ $filter->filter_name }}</span>
+            @empty
+                <span>Міток немає.</span>
+            @endforelse
+        </div>
     </article>
     <p style="margin-top: 20px;">
         <a href="{{ route('blog.edit', $blog) }}">Редагувати</a> |

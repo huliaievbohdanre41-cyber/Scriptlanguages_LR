@@ -2,6 +2,7 @@
 namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Program extends Model
 {
     protected $fillable = [
@@ -34,5 +35,9 @@ class Program extends Model
         $isMaster = str_contains($normalized, 'master') || str_contains($normalized, 'магістр');
         if ($locale === 'en') {return $isMaster ? 'Master' : 'Bachelor';}
         return $isMaster ? 'Магістр' : 'Бакалавр';
+    }
+    public function courses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'course_program', 'program_id', 'course_id');
     }
 }

@@ -1,7 +1,6 @@
 <?php
 namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
-
 class Teacher extends Model
 {
     protected $fillable = [
@@ -11,7 +10,6 @@ class Teacher extends Model
         'email',
         'experience_years',
     ];
-
     protected $casts = [
         'experience_years' => 'integer',
     ];

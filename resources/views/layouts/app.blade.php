@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>@yield('title', 'Університет')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         nav[role="navigation"] svg,
         nav[role="navigation"] a[rel="prev"],
@@ -42,6 +43,11 @@
         .lang-btn:hover { background: #e2e8f0; }
         .lang-btn.active { background: #0b1f3a; color: #ffffff; }
         .program-fallback-box { margin: 12px 0 16px; padding: 10px 14px; font-size: 13px; font-weight: 600; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; }
+
+        .bootstrap-duallistbox-container {display: flex;gap: 20px;max-width: 720px;margin: 16px 0;}
+        .bootstrap-duallistbox-container .box1,
+        .bootstrap-duallistbox-container .box2 {flex: 1;min-width: 0;}
+        .bootstrap-duallistbox-container select {width: 100%;height: 190px;}
     </style>
 </head>
 <body style="margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, sans-serif; background-color: #f0f4f8; color: #000000;">
