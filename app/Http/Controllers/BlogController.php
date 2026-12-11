@@ -6,6 +6,7 @@ use App\Http\Requests\BlogRequest;
 use App\Models\Category;
 use App\Models\Filter;
 use Illuminate\Support\Arr;
+use App\Queries\BlogFilter;
 
 class BlogController extends Controller
 {
@@ -30,13 +31,23 @@ class BlogController extends Controller
             'blogs', 'filters', 'filterId'
         ));
     }
-    public function admin()
+    public function admin(Request $request, BlogFilter $filter)
     {
-        $blogs = Blog::with('category')
-            ->orderByDesc('dt_created')
-            ->paginate(10);
-
-        return view('blog.admin', compact('blogs'));
+        $input = $request->validate([
+            'title'        => ['nullable', 'string', 'max:200'],
+            'categoryName' => ['nullable', 'string', 'max:100'],
+            'category_id'  => ['nullable', 'integer', 'exists:category,category_id'],
+            'filter_id'    => ['nullable', 'integer', 'exists:filter,filter_id'],
+            'sort'         => ['nullable', 'string', 'max:30'],
+        ]);
+        $blogs = $filter->apply($input)
+            ->paginate(10)
+            ->withQueryString();
+        return view('blog.admin', [
+            'blogs'      => $blogs,
+            'categories' => Category::orderBy('category_name')->pluck('category_name', 'category_id'),
+            'filters'    => Filter::orderBy('filter_name')->pluck('filter_name', 'filter_id'),
+        ]);
     }
     public function create()
     {
